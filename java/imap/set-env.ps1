@@ -3,13 +3,23 @@
 
 # IMPORTANT: Replace the placeholder values with your actual credentials
 
-# Azure AD Configuration
-$env:AZURE_CLIENT_ID="" #nodejs-nodemailer-demo
-$env:AZURE_TENANT_ID=""
-$env:AZURE_CLIENT_SECRET=""
+# # Azure AD Configuration
+# $env:AZURE_CLIENT_ID="" #nodejs-nodemailer-demo
+# $env:AZURE_TENANT_ID=""
+# $env:AZURE_CLIENT_SECRET=""
 
-# Target Mailbox
-$env:TARGET_MAILBOX="test@test.com"
+# # Target Mailbox
+# $env:TARGET_MAILBOX="test@test.com"
+
+Get-Content .env | foreach {
+  $name, $value = $_.split('=')
+  if ([string]::IsNullOrWhiteSpace($name) -or $name.Contains('#')) {
+    # skip empty or comment line in ENV file
+    return
+  }
+  Set-Content env:\$name $value
+}
+
 
 Write-Host "Environment variables set successfully!" -ForegroundColor Green
 Write-Host ""
