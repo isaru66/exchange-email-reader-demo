@@ -1,0 +1,31 @@
+# Ignore build outputs
+bin/
+obj/
+*.user
+*.suo
+
+# Ignore sensitive configuration
+appsettings.json
+appsettings.*.json
+!appsettings.template.json
+
+# Ignore environment files
+*.env
+.env
+set-env.ps1
+
+# Ignore attachments directory
+Attachments/
+
+# Visual Studio
+.vs/
+*.csproj.user
+
+# Rider
+.idea/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
